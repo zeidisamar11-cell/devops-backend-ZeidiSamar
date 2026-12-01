@@ -26,11 +26,6 @@ public class EntrepriseServiceImpl implements IEntrepriseService {
 
     @Override
     public void deleteEntreprise(Long id) {
-        // BONUS : bug volontaire (NullPointerException) pour tester SonarQube
-        Entreprise e = null;
-        if (id == null) {
-            System.out.println(e.getNom());
-        }
         entrepriseRepository.deleteById(id);
     }
 
