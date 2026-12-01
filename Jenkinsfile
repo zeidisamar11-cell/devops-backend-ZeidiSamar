@@ -26,6 +26,18 @@ pipeline {
             }
         }
 
+        stage('Tests Unitaires') {
+            steps {
+                sh "mvn test -Dtest='*ServiceImplTest'"
+            }
+        }
+        stage('Tests Statiques - SonarQube') {
+            steps {
+                withSonarQubeEnv('sonarqube') {
+                    sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=devops-backend'
+                }
+            }
+        }
         stage('Docker Build') {
             steps {
                 sh 'docker build -t ${IMAGE_NAME}:latest .'
